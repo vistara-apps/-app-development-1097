@@ -1,29 +1,29 @@
 import React from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { AppProvider } from './context/AppContext'
-import AppShell from './components/AppShell'
+import Layout from './components/Layout'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
-import CreatorProfile from './pages/CreatorProfile'
-import ContentUpload from './pages/ContentUpload'
 import Marketplace from './pages/Marketplace'
-import Collaborations from './pages/Collaborations'
-import Analytics from './pages/Analytics'
+import Creator from './pages/Creator'
+import Upload from './pages/Upload'
+import Collaborate from './pages/Collaborate'
+import Profile from './pages/Profile'
 
 function App() {
   return (
     <AppProvider>
-      <AppShell>
+      <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/profile/:creatorId" element={<CreatorProfile />} />
-          <Route path="/upload" element={<ContentUpload />} />
           <Route path="/marketplace" element={<Marketplace />} />
-          <Route path="/collaborations" element={<Collaborations />} />
-          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/creator/:id" element={<Creator />} />
+          <Route path="/upload" element={<Upload />} />
+          <Route path="/collaborate" element={<Collaborate />} />
+          <Route path="/profile" element={<Profile />} />
         </Routes>
-      </AppShell>
+      </Layout>
     </AppProvider>
   )
 }
